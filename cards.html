@@ -911,7 +911,7 @@ draw();
 .rc-date{color:var(--rc-secondary);font-size:12px;white-space:nowrap;font-weight:500}
 .rc-rating,.rc-promote{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;background:#fffC;color:var(--rc-orange);font:600 14px/20px Rubik,Arial,sans-serif;padding:6px 10px;border-radius:100px;position:relative;white-space:nowrap}
 .rc-rating svg{width:14px;height:14px;fill:currentColor;stroke:none}
-.rc-promote{width:32px;height:32px;padding:6px;color:#ed9415}
+.rc-promote{width:24px;height:24px;padding:4px;color:#e85a1c;background:rgba(255,255,255,.8)}
 .rc-promote svg{width:16px;height:16px;fill:currentColor;stroke:none}
 .rc-cover .rc-rating{position:absolute;top:12px;left:12px}
 .rc-cover .rc-promote{position:absolute;bottom:12px;left:12px}
@@ -949,7 +949,7 @@ draw();
 .rc-tile .rc-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .rc-tile .rc-topline .rc-type{flex:1}
 .rc-tile .rc-name{font-size:16px}
-.rc-tile .rc-promote{background:#fff4d8}
+.rc-tile .rc-promote{background:rgba(255,255,255,.8)}
 .rc-empty{grid-column:1/-1;background:white;border-radius:16px;padding:32px;color:#536879}
 .rc-menu{position:absolute;top:56px;right:24px;z-index:15;display:flex;flex-direction:column;gap:4px;padding:8px;background:white;border-radius:12px;box-shadow:0 8px 24px #15364329;min-width:180px}
 .rc-menu button{font-size:14px;text-align:left;background:white;padding:10px;border-radius:8px}
@@ -1013,9 +1013,9 @@ function d8PrepareArt(key,src){return new Promise(resolve=>{const im=new Image()
  for(let y=0;y<h;y++){const yy=Math.min(h-13,Math.max(12,y));const l=(yy*w+12)*4,r=(yy*w+w-13)*4;
  for(let x=0;x<w;x++){const k=(y*w+x)*4,t=Math.min(1,Math.max(0,(x-12)/(w-25)));const bg=[0,1,2].map(c=>original[l+c]*(1-t)+original[r+c]*t);const d=Math.sqrt([0,1,2].reduce((sum,c)=>sum+(original[k+c]-bg[c])**2,0));const alpha=Math.min(1,Math.max(0,(d-13)/35));if(alpha<.03){data[k+3]=0;continue}for(let c=0;c<3;c++)data[k+c]=Math.max(0,Math.min(255,(original[k+c]-bg[c]*(1-alpha))/alpha));data[k+3]=Math.round(original[k+3]*alpha);}}
  ctx.putImageData(buffer,0,0);d8Foreground[key]=cv.toDataURL();}catch{}resolve()};im.onerror=resolve;im.src=src;})}
-const d8Saved=new Set(),d8MenuId={value:null};
-const d8SvgPaths={heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',arrow:'m9 18 6-6-6-6',menu:'M5 12h.01M12 12h.01M19 12h.01',star:'m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z',flame:'M12 2c1 5-6 7-6 13a6 6 0 0 0 12 0c0-4-3-7-6-9 1 4-2 5-2 7-1-3 3-7 2-11Z'};
-function d8Icon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',d8SvgPaths[name]);if(name==='menu')path.setAttribute('stroke-width','3');svg.append(path);return svg}
+const d8Saved=new Set();
+const d8SvgPaths={heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',arrow:'m9 18 6-6-6-6',menu:'M5 12h.01M12 12h.01M19 12h.01',star:'m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z',flame:'M 5.333 13.333 C 8.279 13.333 10.667 11.667 10.667 8.75 C 10.667 7.5 10.222 5.417 8.444 3.75 C 8.667 5 7.333 5.417 7.333 5.417 C 8 3.333 6.222 0.417 3.556 0 C 3.873 1.667 4 3.333 1.778 5 C 0.667 5.833 0 7.274 0 8.75 C 0 11.667 2.388 13.333 5.333 13.333 Z M 5.333 12.5 C 3.86 12.5 2.667 11.667 2.667 10.208 C 2.667 9.583 2.889 8.542 3.778 7.708 C 3.667 8.333 4.444 8.75 4.444 8.75 C 4.111 7.708 4.889 6.042 6.222 5.833 C 6.063 6.667 6 7.5 7.111 8.333 C 7.667 8.75 8 9.47 8 10.208 C 8 11.667 6.806 12.5 5.333 12.5 Z'};
+function d8Icon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',d8SvgPaths[name]);if(name==='flame'){svg.setAttribute('viewBox','0 0 16 16');path.setAttribute('transform','translate(2.667 1.333)');path.setAttribute('fill-rule','nonzero')}if(name==='menu')path.setAttribute('stroke-width','3');svg.append(path);return svg}
 function d8Tip(node,tip){node.classList.add('rc-tooltip');node.dataset.tip=tip;node.setAttribute('aria-label',tip);return node}
 function d8Button(icon,label,handler,klass=''){const b=btn('',handler,'rc-action '+klass);b.type='button';b.setAttribute('aria-label',label);b.title=label;b.append(d8Icon(icon));return b}
 function d8Favorite(r){const id=r.s+':'+r.i;const b=d8Button('heart','Добавить в избранное',()=>{if(d8Saved.has(id))d8Saved.delete(id);else d8Saved.add(id);refresh()},'rc-favorite');function refresh(){const saved=d8Saved.has(id);const label=saved?'Убрать из избранного':'Добавить в избранное';b.setAttribute('aria-pressed',String(saved));b.setAttribute('aria-label',label);b.title=label}refresh();return b}
@@ -1025,16 +1025,14 @@ function d8Promote(){const b=d8Tip(el('span','rc-promote'),'Платное пр�
 function d8Tags(r){const wrap=el('div','rc-tags');wrap.setAttribute('aria-label','Дополнительные параметры');for(const tag of r.tags){const t=el('span','rc-tag'+(/семестр|вариант|задание/i.test(tag)?'':' neutral'),tag);t.tabIndex=0;wrap.append(t)}let start=0,scroll=0,drag=false;wrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||wrap.scrollWidth<=wrap.clientWidth)return;start=e.clientX;scroll=wrap.scrollLeft;drag=true;wrap.setPointerCapture(e.pointerId)});wrap.addEventListener('pointermove',e=>{if(drag){wrap.scrollLeft=scroll-(e.clientX-start);e.preventDefault()}});wrap.addEventListener('pointerup',()=>drag=false);wrap.addEventListener('pointercancel',()=>drag=false);wrap.addEventListener('wheel',e=>{if(wrap.scrollWidth>wrap.clientWidth&&e.deltaX===0&&e.shiftKey){wrap.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});return wrap}
 function d8Money(x){return new Intl.NumberFormat('ru-RU').format(x)+' ₽'}
 function d8Price(r){const p=el('div','rc-price'+(r.previous?' discounted':''));if(r.previous){const old=el('div','rc-old');old.append(el('s','',d8Money(r.previous)),el('span','rc-discount','−'+Math.round(100*(1-r.p/r.previous))+'%'));p.append(old)}p.append(el('strong','',(r.s===1?'от ':'')+d8Money(r.p)));return p}
-function d8Details(r){const dialog=el('dialog','rc-detail');const close=btn('×',()=>dialog.close(),'rc-detail-close');close.setAttribute('aria-label','Закрыть');dialog.append(close,el('div','rc-type',r.type),el('h2','',r.n),el('p','',r.subject),d8Price(r),el('p','',''));const desc=el('p','','Демонстрационная карточка. Полная страница товара не входит в этот прототип.');dialog.append(desc);dialog.addEventListener('close',()=>dialog.remove());document.body.append(dialog);dialog.showModal()}
-function d8Menu(r,card,anchor){document.querySelectorAll('.rc-menu').forEach(n=>n.remove());if(d8MenuId.value===r.s+':'+r.i){d8MenuId.value=null;return}d8MenuId.value=r.s+':'+r.i;const m=el('div','rc-menu');const fav=btn(d8Saved.has(d8MenuId.value)?'Убрать из избранного':'В избранное',()=>{const id=r.s+':'+r.i;if(d8Saved.has(id))d8Saved.delete(id);else d8Saved.add(id);m.remove();d8MenuId.value=null;results()});m.append(fav,btn('Открыть карточку',()=>{m.remove();d8MenuId.value=null;d8Details(r)}));card.append(m);fav.focus()}
 function d8Card(r,index,tile){const cover=!r.noCover;const card=el('article','rc '+(tile?'rc-tile':'rc-list')+(cover?' has-cover':''));card.dataset.id=r.s+':'+r.i;const body=el('div','rc-body'),main=el('div','rc-main'),type=el('div','rc-type',r.type);
  if(r.status)type.append(el('span','rc-label'+(r.status==='verified'?'':' hot'),{verified:'Проверен',bestseller:'Бестселлер',hit:'Хит'}[r.status]));
  if(cover){const media=el('div','rc-cover');const colors=d8Gradients[index%d8Gradients.length];media.style.setProperty('--rc-gradient','linear-gradient(135deg,'+colors.join(',')+')');const im=el('img','rc-art');im.src=d8Foreground[r.art]||d8Art[r.art];im.alt='';media.append(im,d8Rating(r));if(r.promotion)media.append(d8Promote());if(tile)media.append(d8Favorite(r));card.append(media)}
  if(tile&&!cover){const top=el('div','rc-topline');top.append(type,d8Favorite(r));main.append(top)}else main.append(type);
  const name=el('h3','rc-name',r.n);main.append(name,el('div','rc-subject',r.subject));body.append(main);
  const meta=el('div','rc-meta');if(!tile||!cover){const rate=d8Rating(r);rate.classList.add('rc-inline-rating');meta.append(rate);if(r.promotion){const pro=d8Promote();pro.classList.add('rc-inline-promote');meta.append(pro)}}meta.append(d8Identity(r),el('span','rc-date',r.date));if(tile)meta.append(d8Tags(r));body.append(meta);
- const priceNode=d8Price(r);const arrow=d8Button('arrow','Перейти к карточке',()=>d8Details(r),'rc-arrow');
- if(tile){const bottom=el('div','rc-bottom');bottom.append(priceNode,arrow);body.append(bottom);card.append(body)}else{card.append(body);const side=el('div','rc-side');side.append(priceNode,d8Tags(r));card.append(side);const actions=el('div','rc-actions');const menu=d8Button('menu','Дополнительные действия',()=>d8Menu(r,card,menu));actions.append(menu,arrow);card.append(actions)}
+ const priceNode=d8Price(r);const arrow=d8Button('arrow','Перейти к карточке',()=>{},'rc-arrow');arrow.setAttribute('aria-disabled','true');
+ if(tile){const bottom=el('div','rc-bottom');bottom.append(priceNode,arrow);body.append(bottom);card.append(body)}else{card.append(body);const side=el('div','rc-side');side.append(priceNode,d8Tags(r));card.append(side);const actions=el('div','rc-actions');const menu=d8Button('menu','Дополнительные действия',()=>{});menu.setAttribute('aria-disabled','true');actions.append(menu,arrow);card.append(actions)}
  return card}
 const d8OldResults=results;
 results=function(){if(section>=2&&section!==6){cards.className='';cards.removeAttribute('data-view');return d8OldResults()}cards.replaceChildren();let data=rows(),mode=scopeSort[section][sort]||'';
@@ -1044,8 +1042,7 @@ results=function(){if(section>=2&&section!==6){cards.className='';cards.removeAt
 const d8OldDraw=draw;
 draw=function(){d8OldDraw();const group=bar.querySelector('.layoutGroup');if(group){group.replaceChildren();['Список','Крупная плитка','Мелкая плитка'].forEach((label,i)=>{const b=btn('',()=>{view=i;draw();bar.querySelectorAll('.layoutGroup button')[i]?.focus({preventScroll:true})},view===i?'on':'');b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(view===i));if(i===1){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','24');svg.setAttribute('height','24');svg.setAttribute('fill','none');svg.setAttribute('stroke','#0D6F8F');svg.setAttribute('stroke-width','2');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');for(const y of [4,14])for(const x of [4,14]){const rect=document.createElementNS(svg.namespaceURI,'rect');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width','6');rect.setAttribute('height','6');rect.setAttribute('rx','1');svg.append(rect)}b.append(svg)}else b.append(glyph(i+3));group.append(b)})}};
 query.oninput=()=>results();
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.rc-menu,.rc-actions')){document.querySelectorAll('.rc-menu').forEach(n=>n.remove());d8MenuId.value=null}});
-window.addEventListener('resize',()=>{if(!document.querySelector('.rc-detail[open]'))results()});
+window.addEventListener('resize',()=>results());
 Promise.all(Object.entries(d8Art).map(([k,src])=>d8PrepareArt(k,src))).then(()=>results());
 draw();
 
